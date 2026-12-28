@@ -44,6 +44,8 @@ const cc_result ReturnCode_SocketDropped    = EPIPE;
 const char* Platform_AppNameSuffix = " android alpha";
 #elif defined CC_BUILD_IOS
 const char* Platform_AppNameSuffix = " iOS alpha";
+#elif defined CC_BUILD_WATCHOS
+const char* Platform_AppNameSuffix = " watchOS alpha";
 #else
 const char* Platform_AppNameSuffix = "";
 #endif
@@ -93,8 +95,8 @@ cc_bool  Platform_ReadonlyFilesystem;
 /*########################################################################################################################*
 *-----------------------------------------------------Main entrypoint-----------------------------------------------------*
 *#########################################################################################################################*/
-#if defined CC_BUILD_IOS || defined CC_BUILD_ANDROID
-/* Implemented in interop_ios.m or Platform_Android.c */
+#if defined CC_BUILD_IOS || defined CC_BUILD_ANDROID || defined CC_BUILD_WATCHOS
+/* Implemented in interop_ios.m, Platform_Android.c or Window_watchOS.c */
 #else
 #include "main_impl.h"
 
@@ -133,8 +135,8 @@ static void SetCloseOnExec(int fd) {
 *#########################################################################################################################*/
 #if defined CC_BUILD_ANDROID
 /* implemented in Platform_Android.c */
-#elif defined CC_BUILD_IOS
-/* implemented in interop_ios.m */
+#elif defined CC_BUILD_IOS || defined CC_BUILD_WATCHOS
+/* implemented in interop_ios.m or Window_watchOS.c */
 #else
 void Platform_Log(const char* msg, int len) {
 	int ret;
@@ -246,8 +248,8 @@ void Platform_DecodePath(cc_string* dst, const cc_filepath* path) {
 
 #if defined CC_BUILD_ANDROID
 /* implemented in Platform_Android.c */
-#elif defined CC_BUILD_IOS
-/* implemented in interop_ios.m */
+#elif defined CC_BUILD_IOS || defined CC_BUILD_WATCHOS
+/* implemented in interop_ios.m or Window_watchOS.c */
 #else
 void Directory_GetCachePath(cc_string* path) { }
 #endif
@@ -883,8 +885,8 @@ void Process_Abort2(cc_result result, const char* raw_msg) {
 /* Opening browser/starting shell is not really standardised */
 #if defined CC_BUILD_ANDROID
 /* Implemented in Platform_Android.c */
-#elif defined CC_BUILD_IOS
-/* implemented in interop_ios.m */
+#elif defined CC_BUILD_IOS || defined CC_BUILD_WATCHOS
+/* implemented in interop_ios.m or Window_watchOS.c */
 #elif defined CC_BUILD_MACOS
 cc_result Process_StartOpen(const cc_string* args) {
 	UInt8 str[NATIVE_STR_LEN];
@@ -1098,8 +1100,8 @@ cc_bool Updater_Supported = true;
 
 #if defined CC_BUILD_ANDROID
 /* implemented in Platform_Android.c */
-#elif defined CC_BUILD_IOS
-/* implemented in interop_ios.m */
+#elif defined CC_BUILD_IOS || defined CC_BUILD_WATCHOS
+/* implemented in interop_ios.m or Window_watchOS.c */
 #else
 cc_bool Updater_Clean(void) { return true; }
 
@@ -1684,6 +1686,10 @@ static void SignalHandler(int sig, siginfo_t* info, void* ctx) {
 	Logger_DoAbort(0, msg.buffer, ctx);
 }
 
+#ifdef CC_BUILD_WATCHOS
+/* Real watches kill apps that try to handle fatal signals. (the system writes crash reports instead) */
+void CrashHandler_Install(void) { }
+#else
 void CrashHandler_Install(void) {
 	struct sigaction sa = { 0 };
 	/* sigemptyset(&sa.sa_mask); */
@@ -1697,6 +1703,7 @@ void CrashHandler_Install(void) {
 	sigaction(SIGABRT, &sa, NULL);
 	sigaction(SIGFPE,  &sa, NULL);
 }
+#endif
 
 #if defined CC_BUILD_ANDROID || defined CC_BUILD_LINUX
 	#include "posix/Plat_Linux.inc"

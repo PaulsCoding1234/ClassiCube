@@ -22,6 +22,17 @@ static int db_stride;
 
 static void* gfx_vertices;
 
+#ifdef CC_BUILD_HALFRES3D
+/* The 3D world is drawn into a buffer with half the width and height, which is then */
+/*  scaled up to the full size framebuffer just before 2D rendering begins. */
+/* This way 1/4 the pixels need to be drawn in 3D, but text and menus still look sharp */
+static BitmapCol* lowBuffer;
+static int full_width, full_height;
+static cc_bool lowActive;
+static void BeginLowRes(void);
+static void ResolveLowRes(void);
+#endif
+
 static void Gfx_RestoreState(void) {
 	InitDefaultResources();
 }
@@ -42,6 +53,12 @@ static void DestroyBuffers(void) {
 	Window_FreeFramebuffer(&fb_bmp);
 	Mem_Free(depthBuffer);
 	depthBuffer = NULL;
+
+#ifdef CC_BUILD_HALFRES3D
+	Mem_Free(lowBuffer);
+	lowBuffer = NULL;
+	lowActive = false;
+#endif
 }
 
 void Gfx_Free(void) { 
@@ -160,6 +177,9 @@ static void ClearDepthBuffer(void) {
 }
 
 void Gfx_ClearBuffers(GfxBuffers buffers) {
+#ifdef CC_BUILD_HALFRES3D
+	if (!gfx_rendering2D) BeginLowRes();
+#endif
 	if (buffers & GFX_BUFFER_COLOR) ClearColorBuffer();
 	if (buffers & GFX_BUFFER_DEPTH) ClearDepthBuffer();
 }
@@ -229,6 +249,10 @@ static float texOffsetX, texOffsetY;
 static struct Matrix _view, _proj, _mvp;
 
 void Gfx_LoadMatrix(MatrixType type, const struct Matrix* matrix) {
+#ifdef CC_BUILD_HALFRES3D
+	/* Gfx_Begin2D always loads new matrices before anything is drawn */
+	if (gfx_rendering2D && lowActive) ResolveLowRes();
+#endif
 	if (type == MATRIX_VIEW) _view = *matrix;
 	if (type == MATRIX_PROJ) _proj = *matrix;
 
@@ -379,13 +403,34 @@ static void DrawSprite2D_Coloured(Vertex* V0, Vertex* V1, Vertex* V2) {
 	A = PackedCol_A(vColor);
 
 	color = BitmapCol_Make(R, G, B, 0xFF);
-	if (A < 255) return;	
+	if (A == 0) return;
 
 	// Perform scissoring
 	minX = max(minX, 0); maxX = min(maxX, fb_maxX);
 	minY = max(minY, 0); maxY = min(maxY, fb_maxY);
 
 	int x, y;
+	if (A < 255) {
+		/* Translucent rectangle, e.g. background of menus */
+		for (y = minY; y <= maxY; y++) 
+		{
+			BitmapCol* row = colorBuffer + y * cb_stride;
+			for (x = minX; x <= maxX; x++) 
+			{
+				BitmapCol dst = row[x];
+				int dstR = BitmapCol_R(dst);
+				int dstG = BitmapCol_G(dst);
+				int dstB = BitmapCol_B(dst);
+
+				dstR += (A * (R - dstR)) >> 8;
+				dstG += (A * (G - dstG)) >> 8;
+				dstB += (A * (B - dstB)) >> 8;
+				row[x] = BitmapCol_Make(dstR, dstG, dstB, 0xFF);
+			}
+		}
+		return;
+	}
+
 	for (y = minY; y <= maxY; y++) 
 	{
 		for (x = minX; x <= maxX; x++) 
@@ -1054,6 +1099,45 @@ void Gfx_DrawIndexedTris_T2fC4b(int verticesCount, int startVertex, DrawHints hi
 /*########################################################################################################################*
 *---------------------------------------------------------Other/Misc------------------------------------------------------*
 *#########################################################################################################################*/
+#ifdef CC_BUILD_HALFRES3D
+static void SetTarget(BitmapCol* pixels, int width, int height) {
+	colorBuffer = pixels;
+	cb_stride   = width;
+	fb_width    = width;
+	fb_height   = height;
+
+	Gfx_SetViewport(0, 0, width, height);
+	Gfx_SetScissor (0, 0, width, height);
+}
+
+static void BeginLowRes(void) {
+	/* Round up, so that odd sizes don't leave a gap at right and bottom edges */
+	SetTarget(lowBuffer, (full_width + 1) / 2, (full_height + 1) / 2);
+	db_stride = fb_width;
+	lowActive = true;
+}
+
+static void ResolveLowRes(void) {
+	int x, y, stride = cb_stride;
+	lowActive = false;
+	SetTarget(fb_bmp.scan0, full_width, full_height);
+
+	for (y = 0; y < full_height; y += 2)
+	{
+		BitmapCol* src = lowBuffer     + (y / 2) * stride;
+		BitmapCol* dst = fb_bmp.scan0  + y * full_width;
+
+		for (x = 0; x + 1 < full_width; x += 2, src++)
+		{
+			dst[x] = *src; dst[x + 1] = *src;
+		}
+		if (x < full_width) dst[x] = *src;
+
+		if (y + 1 < full_height) Mem_Copy(dst + full_width, dst, full_width * BITMAPCOLOR_SIZE);
+	}
+}
+#endif
+
 static BitmapCol* CB_GetRow(struct Bitmap* bmp, int y, void* ctx) {
 	return colorBuffer + cb_stride * y;
 }
@@ -1101,6 +1185,13 @@ void Gfx_OnWindowResize(void) {
 
 	Gfx_SetViewport(0, 0, width, height);
 	Gfx_SetScissor (0, 0, width, height);
+
+#ifdef CC_BUILD_HALFRES3D
+	full_width  = width;
+	full_height = height;
+	lowBuffer   = (BitmapCol*)Mem_Alloc(((width + 1) / 2) * ((height + 1) / 2), BITMAPCOLOR_SIZE, "3D buffer");
+	lowActive   = false;
+#endif
 }
 
 void Gfx_SetViewport(int x, int y, int w, int h) {

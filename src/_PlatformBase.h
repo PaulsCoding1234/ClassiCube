@@ -376,7 +376,7 @@ cc_result Platform_GetEntropy(void* data, int len) {
 /*########################################################################################################################*
 *---------------------------------------------------------Socket----------------------------------------------------------*
 *#########################################################################################################################*/
-#if defined CC_BUILD_NETWORKING
+#if defined CC_BUILD_NETWORKING || defined CC_BUILD_POSIX
 /* Encodes port number in network (i.e. big endian) byte order) */
 static CC_INLINE cc_uint16 SockAddr_EncodePort(int port) {
 	cc_uint16 raw;

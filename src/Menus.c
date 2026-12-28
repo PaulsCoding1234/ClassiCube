@@ -63,7 +63,12 @@ void Menu_SetButtons(struct ButtonWidget* btns, struct FontDesc* font, const str
 }
 
 void Menu_LayoutBack(struct ButtonWidget* btn) {
+#ifdef CC_BUILD_WATCHOS
+	/* Avoid overlapping the hotbar */
+	Widget_SetLocation(btn, ANCHOR_CENTRE, ANCHOR_MAX, 0, 155);
+#else
 	Widget_SetLocation(btn, ANCHOR_CENTRE, ANCHOR_MAX, 0, 25);
+#endif
 }
 static void Menu_CloseKeyboard(void* s) { OnscreenKeyboard_Close(); }
 
@@ -275,6 +280,13 @@ static void ListScreen_Layout(void* screen) {
 		Widget_SetLocation(&s->done,   ANCHOR_CENTRE, ANCHOR_MAX, 0, 25);
 		Widget_SetLocation(&s->action, ANCHOR_CENTRE, ANCHOR_MAX, 0, 70);
 	}
+
+#ifdef CC_BUILD_WATCHOS
+	/* Avoid overlapping the hotbar. The action button is moved offscreen, as */
+	/*  there are no file dialogs or physical keyboards on watchOS */
+	Widget_SetLocation(&s->done,   ANCHOR_CENTRE, ANCHOR_CENTRE, 0,   160);
+	Widget_SetLocation(&s->action, ANCHOR_CENTRE, ANCHOR_MAX,    0, -1000);
+#endif
 
 	Widget_SetLocation(&s->left,  ANCHOR_CENTRE, ANCHOR_CENTRE, -220,    0);
 	Widget_SetLocation(&s->right, ANCHOR_CENTRE, ANCHOR_CENTRE,  220,    0);
@@ -537,7 +549,12 @@ static void PauseScreen_Layout(void* screen) {
 	struct PauseScreen* s = (struct PauseScreen*)screen;
 	Menu_LayoutButtons(s->btns, s->descs, s->descsCount);
 	Menu_LayoutBack(&s->back);
+#ifdef CC_BUILD_WATCHOS
+	/* Bottom right corner is cut off by the rounded screen */
+	Widget_SetLocation(&s->quit,  ANCHOR_CENTRE, ANCHOR_CENTRE, 0,  120);
+#else
 	Widget_SetLocation(&s->quit,  ANCHOR_MAX,    ANCHOR_MAX,    5,    5);
+#endif
 	Widget_SetLocation(&s->title, ANCHOR_CENTRE, ANCHOR_CENTRE, 0, -100);
 }
 
@@ -1526,7 +1543,12 @@ static void SaveLevelScreen_Layout(void* screen) {
 	Widget_SetLocation(&s->save,  ANCHOR_CENTRE, ANCHOR_CENTRE, 0,  20);
 	Widget_SetLocation(&s->desc,  ANCHOR_CENTRE, ANCHOR_CENTRE, 0,  65);
 
+#ifdef CC_BUILD_WATCHOS
+	/* No file dialogs on watchOS, so move the button offscreen */
+	Widget_SetLocation(&s->file, ANCHOR_CENTRE, ANCHOR_MAX, 0, -1000);
+#else
 	Widget_SetLocation(&s->file, ANCHOR_CENTRE, ANCHOR_MAX, 0, 70);
+#endif
 	Menu_LayoutBack(&s->cancel);
 }
 
@@ -2375,10 +2397,12 @@ static void MenuInputOverlay_Layout(void* screen) {
 		Widget_SetLocation(&s->input,   ANCHOR_CENTRE, ANCHOR_CENTRE,    0, 110);
 		Widget_SetLocation(&s->ok,      ANCHOR_CENTRE, ANCHOR_CENTRE,  240, 110);
 		Widget_SetLocation(&s->Default, ANCHOR_CENTRE, ANCHOR_CENTRE,    0, 150);
+#ifndef CC_BUILD_WATCHOS /* Native keyboard covers the whole screen, so no need to make room for it */
 	} else if (Window_Main.SoftKeyboard == SOFT_KEYBOARD_SHIFT) {
 		Widget_SetLocation(&s->input,   ANCHOR_CENTRE, ANCHOR_MAX,       0,  65);
 		Widget_SetLocation(&s->ok,      ANCHOR_CENTRE, ANCHOR_MAX,     120,  25);
 		Widget_SetLocation(&s->Default, ANCHOR_CENTRE, ANCHOR_MAX,    -120,  25);
+#endif
 	} else {
 		Widget_SetLocation(&s->input,   ANCHOR_CENTRE, ANCHOR_CENTRE,    0, 110);
 		Widget_SetLocation(&s->ok,      ANCHOR_CENTRE, ANCHOR_CENTRE,  120, 150);

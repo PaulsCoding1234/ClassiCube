@@ -1,0 +1,548 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		B206E506D2C3FF010A28AAE7 /* Animations.c */ = {isa = PBXBuildFile; fileRef = 3405E2457C5DFBA9139DB891 /* Animations.c */; };
+		D3B78287BD4A7348BE08BF88 /* Audio.c */ = {isa = PBXBuildFile; fileRef = ACDE5DAE7071C7CB8B6F776B /* Audio.c */; };
+		015633A0DB9659089ECE5602 /* Audio_Null.c */ = {isa = PBXBuildFile; fileRef = 49FBE6CCC70802F124DC3B9A /* Audio_Null.c */; };
+		370CABE96147045B8282733E /* AxisLinesRenderer.c */ = {isa = PBXBuildFile; fileRef = 8F1486FF73148A263C31DD57 /* AxisLinesRenderer.c */; };
+		3A82881D9E4FA090D28598B7 /* Bitmap.c */ = {isa = PBXBuildFile; fileRef = 011C75E1960807D28B416C97 /* Bitmap.c */; };
+		85DD710A83977F37661349D9 /* Block.c */ = {isa = PBXBuildFile; fileRef = D2266B5B486463CC2E7E3B96 /* Block.c */; };
+		5BFD71CB98D8ABF491EEAD8B /* BlockPhysics.c */ = {isa = PBXBuildFile; fileRef = C5A69D47A50EC51EEE569121 /* BlockPhysics.c */; };
+		6C9D2C280E31740E746D100E /* Builder.c */ = {isa = PBXBuildFile; fileRef = F90AB407081B0E9A758042CE /* Builder.c */; };
+		E3B83A93274E026D2523F637 /* Camera.c */ = {isa = PBXBuildFile; fileRef = 7B322BEF65A86AB034BAC800 /* Camera.c */; };
+		A5FB11A0AFC8E015F4AFAD61 /* Certs.c */ = {isa = PBXBuildFile; fileRef = C883BE188A0ECC57272B0028 /* Certs.c */; };
+		0CF800EE4D78CEA70FE1B17E /* Chat.c */ = {isa = PBXBuildFile; fileRef = A33E2EC387321A2EB34E0A0B /* Chat.c */; };
+		279081690A6DD1E026DD93DF /* Commands.c */ = {isa = PBXBuildFile; fileRef = 53FA93AD66CF1AF86288A889 /* Commands.c */; };
+		D48037FEE13D9DA217A1B711 /* Deflate.c */ = {isa = PBXBuildFile; fileRef = 06107DB163B157D34F45B64A /* Deflate.c */; };
+		5F18F14D57279B29462E0188 /* Drawer.c */ = {isa = PBXBuildFile; fileRef = 675F15AD8AF6A7C6BE9900DF /* Drawer.c */; };
+		2ABD8437E3D74A3C59942D37 /* Drawer2D.c */ = {isa = PBXBuildFile; fileRef = 8CF253729F1C18010604D879 /* Drawer2D.c */; };
+		4CFE14553725DA725EFC848D /* Entity.c */ = {isa = PBXBuildFile; fileRef = 4CC7CD0F0F62A5E802B1AF2A /* Entity.c */; };
+		F52AD5815D6BA9385778082C /* EntityComponents.c */ = {isa = PBXBuildFile; fileRef = 6CB74BCE474A65F656AFF28A /* EntityComponents.c */; };
+		91B6E616E08C14FEE9BC7728 /* EntityRenderers.c */ = {isa = PBXBuildFile; fileRef = 09C2331F9BCBDDC1BA396722 /* EntityRenderers.c */; };
+		19B7576E12691A6C6E00B614 /* EnvRenderer.c */ = {isa = PBXBuildFile; fileRef = 4500C3B0E643DFA3B98437B7 /* EnvRenderer.c */; };
+		8770565EB8B603F38DC2E90F /* Event.c */ = {isa = PBXBuildFile; fileRef = 721A006BA3F53AD92E75CB0A /* Event.c */; };
+		365C7F6A882167FAA2102C7A /* ExtMath.c */ = {isa = PBXBuildFile; fileRef = FE757EE5611122EB00D70540 /* ExtMath.c */; };
+		BBE9B2C15CC6919A35C1E2A9 /* FancyLighting.c */ = {isa = PBXBuildFile; fileRef = 18EBA34FB957A23DC19E9847 /* FancyLighting.c */; };
+		5C0E9D1F9EB7C8299E6D9551 /* Formats.c */ = {isa = PBXBuildFile; fileRef = 206AA9D7F739A72B74ECE20D /* Formats.c */; };
+		04BFD089E8CC0550876BDE1C /* Game.c */ = {isa = PBXBuildFile; fileRef = D6A77904F5A5ADF112BE3D85 /* Game.c */; };
+		075347B1B3B20286A611EDFA /* GameVersion.c */ = {isa = PBXBuildFile; fileRef = 22CDFAEBF72DDC7D9D809E9E /* GameVersion.c */; };
+		AE6AAE9A731A3A78170A9496 /* Generator.c */ = {isa = PBXBuildFile; fileRef = 807B0BDE3D44576127C99389 /* Generator.c */; };
+		51F50F477032202A1B40D22C /* Graphics_SoftGPU.c */ = {isa = PBXBuildFile; fileRef = F08AE0B2933233F3C81300C3 /* Graphics_SoftGPU.c */; };
+		2C6F7284379C3C138ADA1081 /* Gui.c */ = {isa = PBXBuildFile; fileRef = 542BE9C1BC818DECA180D09B /* Gui.c */; };
+		6F74E252B20E7691EBBA93A9 /* HeldBlockRenderer.c */ = {isa = PBXBuildFile; fileRef = 118B44FDF3A33F2A591B5D76 /* HeldBlockRenderer.c */; };
+		8291B7C6C590AA25498D7532 /* Http_Worker.c */ = {isa = PBXBuildFile; fileRef = 42CA4004013FC6CB3AAB1E7E /* Http_Worker.c */; };
+		E732F0574F4FD59E095480DB /* Input.c */ = {isa = PBXBuildFile; fileRef = 05D93AE93C8D075364FB93CB /* Input.c */; };
+		0394D6992F1B952AA936FC05 /* InputHandler.c */ = {isa = PBXBuildFile; fileRef = 662CBDDB34FE0D6695042C2B /* InputHandler.c */; };
+		4BB806189DFE3C44414DDA51 /* Inventory.c */ = {isa = PBXBuildFile; fileRef = AD333BC38AC9E26F6FAC0614 /* Inventory.c */; };
+		B1A3253BCCD3B3E265A9BA35 /* IsometricDrawer.c */ = {isa = PBXBuildFile; fileRef = 04253830023772916448A598 /* IsometricDrawer.c */; };
+		E6366B3F5260449CAF48CCDE /* LScreens.c */ = {isa = PBXBuildFile; fileRef = 7EDD64ACA05B07171C715D47 /* LScreens.c */; };
+		0B07A87C669D914AE19473C4 /* LWeb.c */ = {isa = PBXBuildFile; fileRef = 6C2F1E46F4183B961D6C99F8 /* LWeb.c */; };
+		102735C1EDDFA83A0165A410 /* LWidgets.c */ = {isa = PBXBuildFile; fileRef = 0F3AAA56C1B1C80BC5221D16 /* LWidgets.c */; };
+		2FC2433F3624A68BE687654D /* Launcher.c */ = {isa = PBXBuildFile; fileRef = 5F2C290A972A1A944F8D1765 /* Launcher.c */; };
+		661FBE31220F8DAE13211F48 /* Lighting.c */ = {isa = PBXBuildFile; fileRef = 675C6E77F155075563B0E76D /* Lighting.c */; };
+		C7CA5175CAEDD1CBE636EE62 /* Logger.c */ = {isa = PBXBuildFile; fileRef = C39C05BE7FD3CFCE503C599D /* Logger.c */; };
+		91E0540844F0499BF445B284 /* MapRenderer.c */ = {isa = PBXBuildFile; fileRef = 72B971437D73A8CCAC666B81 /* MapRenderer.c */; };
+		941A7ECB203BA2A6ACE83AEA /* MenuOptions.c */ = {isa = PBXBuildFile; fileRef = 94222C05F1CF5C225F6476C0 /* MenuOptions.c */; };
+		9AA0E8772748B6B88CA650BE /* Menus.c */ = {isa = PBXBuildFile; fileRef = ED73D29D374F907A963C0F5C /* Menus.c */; };
+		CEDCEAF4B3DFC2C4BDF990C3 /* Model.c */ = {isa = PBXBuildFile; fileRef = CBFCFBEE0A0AB96684136973 /* Model.c */; };
+		7DB6CA09BB8F29B0DEE364DF /* Options.c */ = {isa = PBXBuildFile; fileRef = 80E7A0205A8698AD25BCCDD6 /* Options.c */; };
+		40D9E253060E3210B4A6CE3F /* PackedCol.c */ = {isa = PBXBuildFile; fileRef = 27E6041B7687C21E87DCF778 /* PackedCol.c */; };
+		4C9F39AD4FD917E1E9E57841 /* Particle.c */ = {isa = PBXBuildFile; fileRef = 2A3D0B7A7BDB744EE8F9974A /* Particle.c */; };
+		98E3A3B0B5D92BA7E2065022 /* Physics.c */ = {isa = PBXBuildFile; fileRef = B9FF01B71ED2EBB96BC3CCC1 /* Physics.c */; };
+		238AE8C9E738BC1083D0CE0D /* Picking.c */ = {isa = PBXBuildFile; fileRef = F1BE996CAC2E9FA9C4CC461A /* Picking.c */; };
+		16C04978339E135237AECD16 /* Platform_Posix.c */ = {isa = PBXBuildFile; fileRef = A6FADDFC4A17A57DF35E8B41 /* Platform_Posix.c */; };
+		2A31C3EE5BC3DE67B05868B4 /* PluginAPI.c */ = {isa = PBXBuildFile; fileRef = F31E2AEDB843A40F1617A3D8 /* PluginAPI.c */; };
+		C76B67BC026B523B40E45A7E /* Protocol.c */ = {isa = PBXBuildFile; fileRef = D637A65CC04F33AEE45437C5 /* Protocol.c */; };
+		755FBD9BB4934469FC218B83 /* Queue.c */ = {isa = PBXBuildFile; fileRef = 31C699BF761ECD4B58F6F455 /* Queue.c */; };
+		A83B32A948DDD3854421F5EE /* Resources.c */ = {isa = PBXBuildFile; fileRef = DA7FBA2D48D00931D5530B70 /* Resources.c */; };
+		F8C5D1655978BA24B0689B2F /* SSL.c */ = {isa = PBXBuildFile; fileRef = ADFE91EB5E04400CD99F18C0 /* SSL.c */; };
+		BEAA7B4DFC554703FDE113E7 /* Screens.c */ = {isa = PBXBuildFile; fileRef = 153E2C4A1A5838013E1301BD /* Screens.c */; };
+		5EA95E7AE336A712C8073779 /* SelOutlineRenderer.c */ = {isa = PBXBuildFile; fileRef = 27DBFD3A7BE6F3D48CCC9040 /* SelOutlineRenderer.c */; };
+		28B89C36B6DAD907E823B68F /* SelectionBox.c */ = {isa = PBXBuildFile; fileRef = 550865336523D9D2B953AF10 /* SelectionBox.c */; };
+		8DFBA305847406A1356E9FCF /* Server.c */ = {isa = PBXBuildFile; fileRef = 4F478C85A58FBFB3CC58ABCF /* Server.c */; };
+		492C1FD778D255DC6F2B8A5D /* Stream.c */ = {isa = PBXBuildFile; fileRef = 96893D25ABAE49CF5D8D0209 /* Stream.c */; };
+		ED868857ADF51AE08690A060 /* String.c */ = {isa = PBXBuildFile; fileRef = 6B73FA87EF23735E006EB4E8 /* String.c */; };
+		64039901CB72BF8116016D58 /* SystemFonts.c */ = {isa = PBXBuildFile; fileRef = 405DE0DCB6915517F8A8C7FA /* SystemFonts.c */; };
+		A46182ACC0DFE0B01BD28DC9 /* TexturePack.c */ = {isa = PBXBuildFile; fileRef = BDADABBC25075ABEB2AEB5FA /* TexturePack.c */; };
+		F8D0A769B84471077D85522E /* TouchUI.c */ = {isa = PBXBuildFile; fileRef = F80E4A74E5C1004666F0C335 /* TouchUI.c */; };
+		72042776B6825450F017890E /* Utils.c */ = {isa = PBXBuildFile; fileRef = 0C97E3B2A10D20DA26600975 /* Utils.c */; };
+		BA16E7B3F8C393F343D30238 /* Vectors.c */ = {isa = PBXBuildFile; fileRef = 09CAFFBE3E6ACB5871F4F1F2 /* Vectors.c */; };
+		461DD92B5A0763B477B3AFE3 /* Vorbis.c */ = {isa = PBXBuildFile; fileRef = 396776EE703195A4457B5599 /* Vorbis.c */; };
+		528D7342EDD47E61691DD8D1 /* Widgets.c */ = {isa = PBXBuildFile; fileRef = 94D4A0404791009CCB34700F /* Widgets.c */; };
+		42DE2EBCC0B32885F017BD25 /* World.c */ = {isa = PBXBuildFile; fileRef = 33FF3D0F2947D491FDA91012 /* World.c */; };
+		6A28BFA8B2205207D8930492 /* Window_watchOS.c */ = {isa = PBXBuildFile; fileRef = 08563B395C59889B36A67EF3 /* Window_watchOS.c */; };
+		6F2ABAA9FEBA0923FFEB6F97 /* Audio_watchOS.c */ = {isa = PBXBuildFile; fileRef = 7BA5DAE4AC3AA9F425DCBB12 /* Audio_watchOS.c */; };
+		7E30042A40C42C4F45585734 /* ClassiCubeApp.swift */ = {isa = PBXBuildFile; fileRef = D4A82B52437EF922A8D76CF2 /* ClassiCubeApp.swift */; };
+		BC58B3ABE00DCF8A9DAAAB08 /* ControlsView.swift */ = {isa = PBXBuildFile; fileRef = 6A48018DA548F659601E12E0 /* ControlsView.swift */; };
+		D91E17A40DFAB182B221E759 /* Speaker.swift */ = {isa = PBXBuildFile; fileRef = E1061AE62B9E66C10173BD74 /* Speaker.swift */; };
+		725A08A4331DAB3726CD1FD9 /* MusicDownloader.swift */ = {isa = PBXBuildFile; fileRef = 81F15F828D052EDB02F46B5C /* MusicDownloader.swift */; };
+		41F40D469F55F7579E4D70EC /* Engine.swift */ = {isa = PBXBuildFile; fileRef = 95B66F126C6EB527D3291D2B /* Engine.swift */; };
+		8E17289869C2F7A78C1BB3AB /* GameView.swift */ = {isa = PBXBuildFile; fileRef = E7A966891FC6C98AD5F7EB30 /* GameView.swift */; };
+		0E6469C82B38633DA090D51B /* Assets.xcassets */ = {isa = PBXBuildFile; fileRef = 78862143E6588A10E8F62B43 /* Assets.xcassets */; };
+		3AEE98F77C79FC6F89339B4E /* cc_textures.zip */ = {isa = PBXBuildFile; fileRef = 8B64AA581E56AF843E10C3CD /* cc_textures.zip */; };
+		E117FC332A123D70A87CFC28 /* cc_audio.zip */ = {isa = PBXBuildFile; fileRef = F33076A689CC37DBEF03E8AE /* cc_audio.zip */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		F5BF48AA40CAD7891EB709FC /* ClassiCube.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ClassiCube.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		3405E2457C5DFBA9139DB891 /* Animations.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = "Animations.c"; path = "../../src/Animations.c"; sourceTree = "<group>"; };
+		ACDE5DAE7071C7CB8B6F776B /* Audio.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = "Audio.c"; path = "../../src/Audio.c"; sourceTree = "<group>"; };
+		49FBE6CCC70802F124DC3B9A /* Audio_Null.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = "Audio_Null.c"; path = "../../src/Audio_Null.c"; sourceTree = "<group>"; };
+		8F1486FF73148A263C31DD57 /* AxisLinesRenderer.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = "AxisLinesRenderer.c"; path = "../../src/AxisLinesRenderer.c"; sourceTree = "<group>"; };
+		011C75E1960807D28B416C97 /* Bitmap.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = "Bitmap.c"; path = "../../src/Bitmap.c"; sourceTree = "<group>"; };
+		D2266B5B486463CC2E7E3B96 /* Block.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = "Block.c"; path = "../../src/Block.c"; sourceTree = "<group>"; };
+		C5A69D47A50EC51EEE569121 /* BlockPhysics.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = "BlockPhysics.c"; path = "../../src/BlockPhysics.c"; sourceTree = "<group>"; };
+		F90AB407081B0E9A758042CE /* Builder.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = "Builder.c"; path = "../../src/Builder.c"; sourceTree = "<group>"; };
+		7B322BEF65A86AB034BAC800 /* Camera.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = "Camera.c"; path = "../../src/Camera.c"; sourceTree = "<group>"; };
+		C883BE188A0ECC57272B0028 /* Certs.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = "Certs.c"; path = "../../src/Certs.c"; sourceTree = "<group>"; };
+		A33E2EC387321A2EB34E0A0B /* Chat.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = "Chat.c"; path = "../../src/Chat.c"; sourceTree = "<group>"; };
+		53FA93AD66CF1AF86288A889 /* Commands.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = "Commands.c"; path = "../../src/Commands.c"; sourceTree = "<group>"; };
+		06107DB163B157D34F45B64A /* Deflate.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = "Deflate.c"; path = "../../src/Deflate.c"; sourceTree = "<group>"; };
+		675F15AD8AF6A7C6BE9900DF /* Drawer.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = "Drawer.c"; path = "../../src/Drawer.c"; sourceTree = "<group>"; };
+		8CF253729F1C18010604D879 /* Drawer2D.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = "Drawer2D.c"; path = "../../src/Drawer2D.c"; sourceTree = "<group>"; };
+		4CC7CD0F0F62A5E802B1AF2A /* Entity.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = "Entity.c"; path = "../../src/Entity.c"; sourceTree = "<group>"; };
+		6CB74BCE474A65F656AFF28A /* EntityComponents.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = "EntityComponents.c"; path = "../../src/EntityComponents.c"; sourceTree = "<group>"; };
+		09C2331F9BCBDDC1BA396722 /* EntityRenderers.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = "EntityRenderers.c"; path = "../../src/EntityRenderers.c"; sourceTree = "<group>"; };
+		4500C3B0E643DFA3B98437B7 /* EnvRenderer.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = "EnvRenderer.c"; path = "../../src/EnvRenderer.c"; sourceTree = "<group>"; };
+		721A006BA3F53AD92E75CB0A /* Event.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = "Event.c"; path = "../../src/Event.c"; sourceTree = "<group>"; };
+		FE757EE5611122EB00D70540 /* ExtMath.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = "ExtMath.c"; path = "../../src/ExtMath.c"; sourceTree = "<group>"; };
+		18EBA34FB957A23DC19E9847 /* FancyLighting.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = "FancyLighting.c"; path = "../../src/FancyLighting.c"; sourceTree = "<group>"; };
+		206AA9D7F739A72B74ECE20D /* Formats.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = "Formats.c"; path = "../../src/Formats.c"; sourceTree = "<group>"; };
+		D6A77904F5A5ADF112BE3D85 /* Game.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = "Game.c"; path = "../../src/Game.c"; sourceTree = "<group>"; };
+		22CDFAEBF72DDC7D9D809E9E /* GameVersion.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = "GameVersion.c"; path = "../../src/GameVersion.c"; sourceTree = "<group>"; };
+		807B0BDE3D44576127C99389 /* Generator.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = "Generator.c"; path = "../../src/Generator.c"; sourceTree = "<group>"; };
+		F08AE0B2933233F3C81300C3 /* Graphics_SoftGPU.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = "Graphics_SoftGPU.c"; path = "../../src/Graphics_SoftGPU.c"; sourceTree = "<group>"; };
+		542BE9C1BC818DECA180D09B /* Gui.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = "Gui.c"; path = "../../src/Gui.c"; sourceTree = "<group>"; };
+		118B44FDF3A33F2A591B5D76 /* HeldBlockRenderer.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = "HeldBlockRenderer.c"; path = "../../src/HeldBlockRenderer.c"; sourceTree = "<group>"; };
+		42CA4004013FC6CB3AAB1E7E /* Http_Worker.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = "Http_Worker.c"; path = "../../src/Http_Worker.c"; sourceTree = "<group>"; };
+		05D93AE93C8D075364FB93CB /* Input.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = "Input.c"; path = "../../src/Input.c"; sourceTree = "<group>"; };
+		662CBDDB34FE0D6695042C2B /* InputHandler.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = "InputHandler.c"; path = "../../src/InputHandler.c"; sourceTree = "<group>"; };
+		AD333BC38AC9E26F6FAC0614 /* Inventory.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = "Inventory.c"; path = "../../src/Inventory.c"; sourceTree = "<group>"; };
+		04253830023772916448A598 /* IsometricDrawer.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = "IsometricDrawer.c"; path = "../../src/IsometricDrawer.c"; sourceTree = "<group>"; };
+		7EDD64ACA05B07171C715D47 /* LScreens.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = "LScreens.c"; path = "../../src/LScreens.c"; sourceTree = "<group>"; };
+		6C2F1E46F4183B961D6C99F8 /* LWeb.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = "LWeb.c"; path = "../../src/LWeb.c"; sourceTree = "<group>"; };
+		0F3AAA56C1B1C80BC5221D16 /* LWidgets.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = "LWidgets.c"; path = "../../src/LWidgets.c"; sourceTree = "<group>"; };
+		5F2C290A972A1A944F8D1765 /* Launcher.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = "Launcher.c"; path = "../../src/Launcher.c"; sourceTree = "<group>"; };
+		675C6E77F155075563B0E76D /* Lighting.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = "Lighting.c"; path = "../../src/Lighting.c"; sourceTree = "<group>"; };
+		C39C05BE7FD3CFCE503C599D /* Logger.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = "Logger.c"; path = "../../src/Logger.c"; sourceTree = "<group>"; };
+		72B971437D73A8CCAC666B81 /* MapRenderer.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = "MapRenderer.c"; path = "../../src/MapRenderer.c"; sourceTree = "<group>"; };
+		94222C05F1CF5C225F6476C0 /* MenuOptions.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = "MenuOptions.c"; path = "../../src/MenuOptions.c"; sourceTree = "<group>"; };
+		ED73D29D374F907A963C0F5C /* Menus.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = "Menus.c"; path = "../../src/Menus.c"; sourceTree = "<group>"; };
+		CBFCFBEE0A0AB96684136973 /* Model.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = "Model.c"; path = "../../src/Model.c"; sourceTree = "<group>"; };
+		80E7A0205A8698AD25BCCDD6 /* Options.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = "Options.c"; path = "../../src/Options.c"; sourceTree = "<group>"; };
+		27E6041B7687C21E87DCF778 /* PackedCol.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = "PackedCol.c"; path = "../../src/PackedCol.c"; sourceTree = "<group>"; };
+		2A3D0B7A7BDB744EE8F9974A /* Particle.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = "Particle.c"; path = "../../src/Particle.c"; sourceTree = "<group>"; };
+		B9FF01B71ED2EBB96BC3CCC1 /* Physics.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = "Physics.c"; path = "../../src/Physics.c"; sourceTree = "<group>"; };
+		F1BE996CAC2E9FA9C4CC461A /* Picking.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = "Picking.c"; path = "../../src/Picking.c"; sourceTree = "<group>"; };
+		A6FADDFC4A17A57DF35E8B41 /* Platform_Posix.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = "Platform_Posix.c"; path = "../../src/Platform_Posix.c"; sourceTree = "<group>"; };
+		F31E2AEDB843A40F1617A3D8 /* PluginAPI.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = "PluginAPI.c"; path = "../../src/PluginAPI.c"; sourceTree = "<group>"; };
+		D637A65CC04F33AEE45437C5 /* Protocol.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = "Protocol.c"; path = "../../src/Protocol.c"; sourceTree = "<group>"; };
+		31C699BF761ECD4B58F6F455 /* Queue.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = "Queue.c"; path = "../../src/Queue.c"; sourceTree = "<group>"; };
+		DA7FBA2D48D00931D5530B70 /* Resources.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = "Resources.c"; path = "../../src/Resources.c"; sourceTree = "<group>"; };
+		ADFE91EB5E04400CD99F18C0 /* SSL.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = "SSL.c"; path = "../../src/SSL.c"; sourceTree = "<group>"; };
+		153E2C4A1A5838013E1301BD /* Screens.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = "Screens.c"; path = "../../src/Screens.c"; sourceTree = "<group>"; };
+		27DBFD3A7BE6F3D48CCC9040 /* SelOutlineRenderer.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = "SelOutlineRenderer.c"; path = "../../src/SelOutlineRenderer.c"; sourceTree = "<group>"; };
+		550865336523D9D2B953AF10 /* SelectionBox.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = "SelectionBox.c"; path = "../../src/SelectionBox.c"; sourceTree = "<group>"; };
+		4F478C85A58FBFB3CC58ABCF /* Server.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = "Server.c"; path = "../../src/Server.c"; sourceTree = "<group>"; };
+		96893D25ABAE49CF5D8D0209 /* Stream.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = "Stream.c"; path = "../../src/Stream.c"; sourceTree = "<group>"; };
+		6B73FA87EF23735E006EB4E8 /* String.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = "String.c"; path = "../../src/String.c"; sourceTree = "<group>"; };
+		405DE0DCB6915517F8A8C7FA /* SystemFonts.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = "SystemFonts.c"; path = "../../src/SystemFonts.c"; sourceTree = "<group>"; };
+		BDADABBC25075ABEB2AEB5FA /* TexturePack.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = "TexturePack.c"; path = "../../src/TexturePack.c"; sourceTree = "<group>"; };
+		F80E4A74E5C1004666F0C335 /* TouchUI.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = "TouchUI.c"; path = "../../src/TouchUI.c"; sourceTree = "<group>"; };
+		0C97E3B2A10D20DA26600975 /* Utils.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = "Utils.c"; path = "../../src/Utils.c"; sourceTree = "<group>"; };
+		09CAFFBE3E6ACB5871F4F1F2 /* Vectors.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = "Vectors.c"; path = "../../src/Vectors.c"; sourceTree = "<group>"; };
+		396776EE703195A4457B5599 /* Vorbis.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = "Vorbis.c"; path = "../../src/Vorbis.c"; sourceTree = "<group>"; };
+		94D4A0404791009CCB34700F /* Widgets.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = "Widgets.c"; path = "../../src/Widgets.c"; sourceTree = "<group>"; };
+		33FF3D0F2947D491FDA91012 /* World.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = "World.c"; path = "../../src/World.c"; sourceTree = "<group>"; };
+		08563B395C59889B36A67EF3 /* Window_watchOS.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = "Window_watchOS.c"; path = "../../src/watchos/Window_watchOS.c"; sourceTree = "<group>"; };
+		7BA5DAE4AC3AA9F425DCBB12 /* Audio_watchOS.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = "Audio_watchOS.c"; path = "../../src/watchos/Audio_watchOS.c"; sourceTree = "<group>"; };
+		D723864B11B85B66FA2FCD8D /* CCWatch.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = "CCWatch.h"; path = "../../src/watchos/CCWatch.h"; sourceTree = "<group>"; };
+		D4A82B52437EF922A8D76CF2 /* ClassiCubeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ClassiCubeApp.swift"; path = "App/ClassiCubeApp.swift"; sourceTree = "<group>"; };
+		6A48018DA548F659601E12E0 /* ControlsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ControlsView.swift"; path = "App/ControlsView.swift"; sourceTree = "<group>"; };
+		B985BF4CA37D16DA9C9130D2 /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "Signing.xcconfig"; sourceTree = "<group>"; };
+		E1061AE62B9E66C10173BD74 /* Speaker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "Speaker.swift"; path = "App/Speaker.swift"; sourceTree = "<group>"; };
+		81F15F828D052EDB02F46B5C /* MusicDownloader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MusicDownloader.swift"; path = "App/MusicDownloader.swift"; sourceTree = "<group>"; };
+		95B66F126C6EB527D3291D2B /* Engine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "Engine.swift"; path = "App/Engine.swift"; sourceTree = "<group>"; };
+		E7A966891FC6C98AD5F7EB30 /* GameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "GameView.swift"; path = "App/GameView.swift"; sourceTree = "<group>"; };
+		78862143E6588A10E8F62B43 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = "Assets.xcassets"; path = "Assets.xcassets"; sourceTree = "<group>"; };
+		8B64AA581E56AF843E10C3CD /* cc_textures.zip */ = {isa = PBXFileReference; lastKnownFileType = archive.zip; name = "cc_textures.zip"; path = "../cc_textures.zip"; sourceTree = "<group>"; };
+		F33076A689CC37DBEF03E8AE /* cc_audio.zip */ = {isa = PBXFileReference; lastKnownFileType = archive.zip; name = "cc_audio.zip"; path = "../cc_audio.zip"; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		107135D82C0898ACC5295C33 = {
+			isa = PBXGroup;
+			children = (
+				D4A82B52437EF922A8D76CF2 /* ClassiCubeApp.swift */,
+				6A48018DA548F659601E12E0 /* ControlsView.swift */,
+				E1061AE62B9E66C10173BD74 /* Speaker.swift */,
+				81F15F828D052EDB02F46B5C /* MusicDownloader.swift */,
+				95B66F126C6EB527D3291D2B /* Engine.swift */,
+				E7A966891FC6C98AD5F7EB30 /* GameView.swift */,
+			);
+			name = "App";
+			sourceTree = "<group>";
+		};
+		F8C85DB2F53D99A272D04F6C = {
+			isa = PBXGroup;
+			children = (
+				3405E2457C5DFBA9139DB891 /* Animations.c */,
+				ACDE5DAE7071C7CB8B6F776B /* Audio.c */,
+				49FBE6CCC70802F124DC3B9A /* Audio_Null.c */,
+				8F1486FF73148A263C31DD57 /* AxisLinesRenderer.c */,
+				011C75E1960807D28B416C97 /* Bitmap.c */,
+				D2266B5B486463CC2E7E3B96 /* Block.c */,
+				C5A69D47A50EC51EEE569121 /* BlockPhysics.c */,
+				F90AB407081B0E9A758042CE /* Builder.c */,
+				7B322BEF65A86AB034BAC800 /* Camera.c */,
+				C883BE188A0ECC57272B0028 /* Certs.c */,
+				A33E2EC387321A2EB34E0A0B /* Chat.c */,
+				53FA93AD66CF1AF86288A889 /* Commands.c */,
+				06107DB163B157D34F45B64A /* Deflate.c */,
+				675F15AD8AF6A7C6BE9900DF /* Drawer.c */,
+				8CF253729F1C18010604D879 /* Drawer2D.c */,
+				4CC7CD0F0F62A5E802B1AF2A /* Entity.c */,
+				6CB74BCE474A65F656AFF28A /* EntityComponents.c */,
+				09C2331F9BCBDDC1BA396722 /* EntityRenderers.c */,
+				4500C3B0E643DFA3B98437B7 /* EnvRenderer.c */,
+				721A006BA3F53AD92E75CB0A /* Event.c */,
+				FE757EE5611122EB00D70540 /* ExtMath.c */,
+				18EBA34FB957A23DC19E9847 /* FancyLighting.c */,
+				206AA9D7F739A72B74ECE20D /* Formats.c */,
+				D6A77904F5A5ADF112BE3D85 /* Game.c */,
+				22CDFAEBF72DDC7D9D809E9E /* GameVersion.c */,
+				807B0BDE3D44576127C99389 /* Generator.c */,
+				F08AE0B2933233F3C81300C3 /* Graphics_SoftGPU.c */,
+				542BE9C1BC818DECA180D09B /* Gui.c */,
+				118B44FDF3A33F2A591B5D76 /* HeldBlockRenderer.c */,
+				42CA4004013FC6CB3AAB1E7E /* Http_Worker.c */,
+				05D93AE93C8D075364FB93CB /* Input.c */,
+				662CBDDB34FE0D6695042C2B /* InputHandler.c */,
+				AD333BC38AC9E26F6FAC0614 /* Inventory.c */,
+				04253830023772916448A598 /* IsometricDrawer.c */,
+				7EDD64ACA05B07171C715D47 /* LScreens.c */,
+				6C2F1E46F4183B961D6C99F8 /* LWeb.c */,
+				0F3AAA56C1B1C80BC5221D16 /* LWidgets.c */,
+				5F2C290A972A1A944F8D1765 /* Launcher.c */,
+				675C6E77F155075563B0E76D /* Lighting.c */,
+				C39C05BE7FD3CFCE503C599D /* Logger.c */,
+				72B971437D73A8CCAC666B81 /* MapRenderer.c */,
+				94222C05F1CF5C225F6476C0 /* MenuOptions.c */,
+				ED73D29D374F907A963C0F5C /* Menus.c */,
+				CBFCFBEE0A0AB96684136973 /* Model.c */,
+				80E7A0205A8698AD25BCCDD6 /* Options.c */,
+				27E6041B7687C21E87DCF778 /* PackedCol.c */,
+				2A3D0B7A7BDB744EE8F9974A /* Particle.c */,
+				B9FF01B71ED2EBB96BC3CCC1 /* Physics.c */,
+				F1BE996CAC2E9FA9C4CC461A /* Picking.c */,
+				A6FADDFC4A17A57DF35E8B41 /* Platform_Posix.c */,
+				F31E2AEDB843A40F1617A3D8 /* PluginAPI.c */,
+				D637A65CC04F33AEE45437C5 /* Protocol.c */,
+				31C699BF761ECD4B58F6F455 /* Queue.c */,
+				DA7FBA2D48D00931D5530B70 /* Resources.c */,
+				ADFE91EB5E04400CD99F18C0 /* SSL.c */,
+				153E2C4A1A5838013E1301BD /* Screens.c */,
+				27DBFD3A7BE6F3D48CCC9040 /* SelOutlineRenderer.c */,
+				550865336523D9D2B953AF10 /* SelectionBox.c */,
+				4F478C85A58FBFB3CC58ABCF /* Server.c */,
+				96893D25ABAE49CF5D8D0209 /* Stream.c */,
+				6B73FA87EF23735E006EB4E8 /* String.c */,
+				405DE0DCB6915517F8A8C7FA /* SystemFonts.c */,
+				BDADABBC25075ABEB2AEB5FA /* TexturePack.c */,
+				F80E4A74E5C1004666F0C335 /* TouchUI.c */,
+				0C97E3B2A10D20DA26600975 /* Utils.c */,
+				09CAFFBE3E6ACB5871F4F1F2 /* Vectors.c */,
+				396776EE703195A4457B5599 /* Vorbis.c */,
+				94D4A0404791009CCB34700F /* Widgets.c */,
+				33FF3D0F2947D491FDA91012 /* World.c */,
+				08563B395C59889B36A67EF3 /* Window_watchOS.c */,
+				7BA5DAE4AC3AA9F425DCBB12 /* Audio_watchOS.c */,
+				D723864B11B85B66FA2FCD8D /* CCWatch.h */,
+			);
+			name = "Engine";
+			sourceTree = "<group>";
+		};
+		36DD8FEC2A722EA27EAAF5D5 = {
+			isa = PBXGroup;
+			children = (
+				78862143E6588A10E8F62B43 /* Assets.xcassets */,
+				8B64AA581E56AF843E10C3CD /* cc_textures.zip */,
+				B985BF4CA37D16DA9C9130D2 /* Signing.xcconfig */,
+				F33076A689CC37DBEF03E8AE /* cc_audio.zip */,
+			);
+			name = "Resources";
+			sourceTree = "<group>";
+		};
+		3936A56E033FE156B0D38F79 = {
+			isa = PBXGroup;
+			children = (
+				F5BF48AA40CAD7891EB709FC /* ClassiCube.app */,
+			);
+			name = "Products";
+			sourceTree = "<group>";
+		};
+		EE79BB3A790BB6C76F854E89 = {
+			isa = PBXGroup;
+			children = (
+				107135D82C0898ACC5295C33 /* app */,
+				F8C85DB2F53D99A272D04F6C /* eng */,
+				36DD8FEC2A722EA27EAAF5D5 /* res */,
+				3936A56E033FE156B0D38F79 /* prod */,
+			);
+			name = "ClassiCube";
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		42AEFBAE01D2DFD981F7DA7D /* ClassiCube */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DD5B959833E219C36151D647;
+			buildPhases = (
+				F37F801ADEA753D69F245CAA /* Sources */,
+				33F142212957EABBFDC6831F /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ClassiCube;
+			productName = ClassiCube;
+			productReference = F5BF48AA40CAD7891EB709FC /* ClassiCube.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		46F86FAA6BBF9AC94A7E4595 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 2700;
+			};
+			buildConfigurationList = 2CA666E9AB7FD185F98B8152;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = EE79BB3A790BB6C76F854E89;
+			productRefGroup = 3936A56E033FE156B0D38F79 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				42AEFBAE01D2DFD981F7DA7D /* ClassiCube */,
+			);
+		};
+/* End PBXProject section */
+
+		F37F801ADEA753D69F245CAA = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B206E506D2C3FF010A28AAE7 /* Animations.c */,
+				D3B78287BD4A7348BE08BF88 /* Audio.c */,
+				015633A0DB9659089ECE5602 /* Audio_Null.c */,
+				370CABE96147045B8282733E /* AxisLinesRenderer.c */,
+				3A82881D9E4FA090D28598B7 /* Bitmap.c */,
+				85DD710A83977F37661349D9 /* Block.c */,
+				5BFD71CB98D8ABF491EEAD8B /* BlockPhysics.c */,
+				6C9D2C280E31740E746D100E /* Builder.c */,
+				E3B83A93274E026D2523F637 /* Camera.c */,
+				A5FB11A0AFC8E015F4AFAD61 /* Certs.c */,
+				0CF800EE4D78CEA70FE1B17E /* Chat.c */,
+				279081690A6DD1E026DD93DF /* Commands.c */,
+				D48037FEE13D9DA217A1B711 /* Deflate.c */,
+				5F18F14D57279B29462E0188 /* Drawer.c */,
+				2ABD8437E3D74A3C59942D37 /* Drawer2D.c */,
+				4CFE14553725DA725EFC848D /* Entity.c */,
+				F52AD5815D6BA9385778082C /* EntityComponents.c */,
+				91B6E616E08C14FEE9BC7728 /* EntityRenderers.c */,
+				19B7576E12691A6C6E00B614 /* EnvRenderer.c */,
+				8770565EB8B603F38DC2E90F /* Event.c */,
+				365C7F6A882167FAA2102C7A /* ExtMath.c */,
+				BBE9B2C15CC6919A35C1E2A9 /* FancyLighting.c */,
+				5C0E9D1F9EB7C8299E6D9551 /* Formats.c */,
+				04BFD089E8CC0550876BDE1C /* Game.c */,
+				075347B1B3B20286A611EDFA /* GameVersion.c */,
+				AE6AAE9A731A3A78170A9496 /* Generator.c */,
+				51F50F477032202A1B40D22C /* Graphics_SoftGPU.c */,
+				2C6F7284379C3C138ADA1081 /* Gui.c */,
+				6F74E252B20E7691EBBA93A9 /* HeldBlockRenderer.c */,
+				8291B7C6C590AA25498D7532 /* Http_Worker.c */,
+				E732F0574F4FD59E095480DB /* Input.c */,
+				0394D6992F1B952AA936FC05 /* InputHandler.c */,
+				4BB806189DFE3C44414DDA51 /* Inventory.c */,
+				B1A3253BCCD3B3E265A9BA35 /* IsometricDrawer.c */,
+				E6366B3F5260449CAF48CCDE /* LScreens.c */,
+				0B07A87C669D914AE19473C4 /* LWeb.c */,
+				102735C1EDDFA83A0165A410 /* LWidgets.c */,
+				2FC2433F3624A68BE687654D /* Launcher.c */,
+				661FBE31220F8DAE13211F48 /* Lighting.c */,
+				C7CA5175CAEDD1CBE636EE62 /* Logger.c */,
+				91E0540844F0499BF445B284 /* MapRenderer.c */,
+				941A7ECB203BA2A6ACE83AEA /* MenuOptions.c */,
+				9AA0E8772748B6B88CA650BE /* Menus.c */,
+				CEDCEAF4B3DFC2C4BDF990C3 /* Model.c */,
+				7DB6CA09BB8F29B0DEE364DF /* Options.c */,
+				40D9E253060E3210B4A6CE3F /* PackedCol.c */,
+				4C9F39AD4FD917E1E9E57841 /* Particle.c */,
+				98E3A3B0B5D92BA7E2065022 /* Physics.c */,
+				238AE8C9E738BC1083D0CE0D /* Picking.c */,
+				16C04978339E135237AECD16 /* Platform_Posix.c */,
+				2A31C3EE5BC3DE67B05868B4 /* PluginAPI.c */,
+				C76B67BC026B523B40E45A7E /* Protocol.c */,
+				755FBD9BB4934469FC218B83 /* Queue.c */,
+				A83B32A948DDD3854421F5EE /* Resources.c */,
+				F8C5D1655978BA24B0689B2F /* SSL.c */,
+				BEAA7B4DFC554703FDE113E7 /* Screens.c */,
+				5EA95E7AE336A712C8073779 /* SelOutlineRenderer.c */,
+				28B89C36B6DAD907E823B68F /* SelectionBox.c */,
+				8DFBA305847406A1356E9FCF /* Server.c */,
+				492C1FD778D255DC6F2B8A5D /* Stream.c */,
+				ED868857ADF51AE08690A060 /* String.c */,
+				64039901CB72BF8116016D58 /* SystemFonts.c */,
+				A46182ACC0DFE0B01BD28DC9 /* TexturePack.c */,
+				F8D0A769B84471077D85522E /* TouchUI.c */,
+				72042776B6825450F017890E /* Utils.c */,
+				BA16E7B3F8C393F343D30238 /* Vectors.c */,
+				461DD92B5A0763B477B3AFE3 /* Vorbis.c */,
+				528D7342EDD47E61691DD8D1 /* Widgets.c */,
+				42DE2EBCC0B32885F017BD25 /* World.c */,
+				6A28BFA8B2205207D8930492 /* Window_watchOS.c */,
+				6F2ABAA9FEBA0923FFEB6F97 /* Audio_watchOS.c */,
+				7E30042A40C42C4F45585734 /* ClassiCubeApp.swift */,
+				BC58B3ABE00DCF8A9DAAAB08 /* ControlsView.swift */,
+				D91E17A40DFAB182B221E759 /* Speaker.swift */,
+				725A08A4331DAB3726CD1FD9 /* MusicDownloader.swift */,
+				41F40D469F55F7579E4D70EC /* Engine.swift */,
+				8E17289869C2F7A78C1BB3AB /* GameView.swift */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		33F142212957EABBFDC6831F = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0E6469C82B38633DA090D51B /* Assets.xcassets */,
+				3AEE98F77C79FC6F89339B4E /* cc_textures.zip */,
+				E117FC332A123D70A87CFC28 /* cc_audio.zip */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* Begin XCBuildConfiguration section */
+		B69466B536F8CE43B6356EC1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_OPTIMIZATION_LEVEL = 3;
+				GCC_WARN_INHIBIT_ALL_WARNINGS = NO;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = watchos;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Debug;
+		};
+		64E1E1CBE1CA8E88EF3A838A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_OPTIMIZATION_LEVEL = 3;
+				GCC_WARN_INHIBIT_ALL_WARNINGS = NO;
+				SDKROOT = watchos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				VALIDATE_PRODUCT = YES;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Release;
+		};
+		626726E60BD1215F36719A30 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = B985BF4CA37D16DA9C9130D2 /* Signing.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = ClassiCube;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_WKApplication = YES;
+				INFOPLIST_KEY_WKWatchOnly = YES;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.4.0;
+				PRODUCT_NAME = ClassiCube;
+				SKIP_INSTALL = NO;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_OBJC_BRIDGING_HEADER = "$(SRCROOT)/../../src/watchos/CCWatch.h";
+			};
+			name = Debug;
+		};
+		E7D707A26E7F7B6FF52C489C /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = B985BF4CA37D16DA9C9130D2 /* Signing.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = ClassiCube;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_WKApplication = YES;
+				INFOPLIST_KEY_WKWatchOnly = YES;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.4.0;
+				PRODUCT_NAME = ClassiCube;
+				SKIP_INSTALL = NO;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_OBJC_BRIDGING_HEADER = "$(SRCROOT)/../../src/watchos/CCWatch.h";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		2CA666E9AB7FD185F98B8152 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B69466B536F8CE43B6356EC1 /* Debug */,
+				64E1E1CBE1CA8E88EF3A838A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		DD5B959833E219C36151D647 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				626726E60BD1215F36719A30 /* Debug */,
+				E7D707A26E7F7B6FF52C489C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 46F86FAA6BBF9AC94A7E4595 /* Project object */;
+}

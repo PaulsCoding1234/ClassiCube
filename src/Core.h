@@ -325,6 +325,24 @@ typedef cc_uint8  cc_bool;
 	#else
 		#define DEFAULT_GFX_BACKEND CC_GFX_BACKEND_GL1
 	#endif
+#elif defined PLAT_WATCHOS || defined __ENVIRONMENT_WATCH_OS_VERSION_MIN_REQUIRED__
+	#define CC_BUILD_WATCHOS
+	#define CC_BUILD_DARWIN
+	#define CC_BUILD_POSIX
+	#define CC_BUILD_MOBILE
+	#define CC_BUILD_TOUCH
+	#define CC_BUILD_NOLAUNCHER
+	/* Render 3D world at half resolution (and GUI at full resolution) */
+	#define CC_BUILD_HALFRES3D
+	#undef  CC_BUILD_FREETYPE
+	#undef  CC_BUILD_RESOURCES
+	#undef  CC_BUILD_PLUGINS
+	/* watchOS blocks BSD sockets on real devices, so multiplayer can't work */
+	/* https://developer.apple.com/documentation/technotes/tn3135-low-level-networking-on-watchos */
+	#undef  CC_BUILD_NETWORKING
+	#define DEFAULT_NET_BACKEND CC_NET_BACKEND_BUILTIN
+	/* watchOS has no public OpenGL or Metal API */
+	#define DEFAULT_GFX_BACKEND CC_GFX_BACKEND_SOFTGPU
 #elif defined __APPLE__
 	#define CC_BUILD_DARWIN
 	#define CC_BUILD_POSIX

@@ -432,6 +432,21 @@ void ScrollbarWidget_Create(struct ScrollbarWidget* w, int width) {
 *------------------------------------------------------HotbarWidget-------------------------------------------------------*
 *#########################################################################################################################*/
 #define HotbarWidget_TileX(w, idx) (int)(w->x + w->slotXOffset + w->slotWidth * (idx))
+#ifdef CC_BUILD_WATCHOS
+/* Nine slots are far too small to tap on, so instead only show a few large slots */
+/*  around the selected slot, which is always in the middle */
+#define HOTBAR_VISIBLE_SLOTS 5
+#define HOTBAR_MIDDLE_SLOT   2
+#define HOTBAR_SLOT_ZOOM     1.75f
+#define HotbarWidget_SelectedTile() HOTBAR_MIDDLE_SLOT
+
+static int HotbarWidget_WrapIndex(int index) {
+	index %= INVENTORY_BLOCKS_PER_HOTBAR;
+	return index < 0 ? index + INVENTORY_BLOCKS_PER_HOTBAR : index;
+}
+#else
+#define HotbarWidget_SelectedTile() Inventory.SelectedIndex
+#endif
 #define HotbarWidget_OutlineTex() (Gui.ClassicTexture ? Gui.GuiClassicTex : Gui.GuiTex)
 
 #define HOTBAR_FALLBACK_OUTLINE_COLOR  PackedCol_Make( 70,  70,  70, 255)
@@ -442,7 +457,7 @@ static void HotbarWidget_BuildOutlineMesh(struct HotbarWidget* w, struct VertexT
 	int x;
 	Gfx_Make2DQuad(&w->backTex, tex ? PACKEDCOL_WHITE : HOTBAR_FALLBACK_OUTLINE_COLOR, vertices);
 
-	x = HotbarWidget_TileX(w, Inventory.SelectedIndex);
+	x = HotbarWidget_TileX(w, HotbarWidget_SelectedTile());
 	w->selTex.x = (int)(x - w->selWidth / 2);
 	Gfx_Make2DQuad(&w->selTex, tex ? PACKEDCOL_WHITE : HOTBAR_FALLBACK_SELECTED_COLOR, vertices);
 }
@@ -454,6 +469,15 @@ static void HotbarWidget_BuildEntriesMesh(struct HotbarWidget* w, struct VertexT
 	IsometricDrawer_BeginBatch(*vertices, w->state);
 	scale = w->elemSize / 2.0f;
 
+#ifdef CC_BUILD_WATCHOS
+	for (i = 0; i < HOTBAR_VISIBLE_SLOTS; i++) {
+		x = HotbarWidget_TileX(w, i);
+		y = w->y + (w->height / 2);
+
+		IsometricDrawer_AddBatch(Inventory_Get(HotbarWidget_WrapIndex(
+			Inventory.SelectedIndex + i - HOTBAR_MIDDLE_SLOT)), scale, x, y);
+	}
+#else
 	for (i = 0; i < INVENTORY_BLOCKS_PER_HOTBAR; i++) {
 		x = HotbarWidget_TileX(w, i);
 		y = w->y + (w->height / 2);
@@ -462,6 +486,7 @@ static void HotbarWidget_BuildEntriesMesh(struct HotbarWidget* w, struct VertexT
 
 		IsometricDrawer_AddBatch(Inventory_Get(i), scale, x, y);
 	}
+#endif
 	w->verticesCount = IsometricDrawer_EndBatch();
 }
 
@@ -492,11 +517,18 @@ static int HotbarWidget_Render2(void* widget, int offset) {
 	HotbarWidget_RenderOutline(w, offset    );
 	HotbarWidget_RenderEntries(w, offset + 8);
 
+#ifdef CC_BUILD_WATCHOS
+	/* Hint that tapping the selected slot opens the inventory */
+	w->ellipsisTex.x = HotbarWidget_TileX(w, HOTBAR_MIDDLE_SLOT) - w->ellipsisTex.width / 2;
+	w->ellipsisTex.y = w->y + w->height - w->ellipsisTex.height;
+	Texture_Render(&w->ellipsisTex);
+#else
 	if (Gui_TouchUI) {
 		w->ellipsisTex.x = HotbarWidget_TileX(w, HOTBAR_MAX_INDEX) - w->ellipsisTex.width / 2;
 		w->ellipsisTex.y = w->y + (w->height / 2) - w->ellipsisTex.height / 2;
 		Texture_Render(&w->ellipsisTex);
 	}
+#endif
 
 	Gfx_3DS_SetRenderScreen(TOP_SCREEN);
 	return HOTBAR_MAX_VERTICES;
@@ -538,7 +570,16 @@ static void HotbarWidget_Reposition(void* widget) {
 	float scaleY = w->scale * DisplayInfo.ScaleY;
 	int y;
 
-	w->width  = (int)(182 * scaleX);
+#ifdef CC_BUILD_WATCHOS
+	/* Left border, slots, then right border */
+	const int texWidth = 1 + 20 * HOTBAR_VISIBLE_SLOTS + 1;
+	scaleX *= HOTBAR_SLOT_ZOOM;
+	scaleY *= HOTBAR_SLOT_ZOOM;
+#else
+	const int texWidth = 182;
+#endif
+
+	w->width  = (int)(texWidth * scaleX);
 	w->height = Math_Floor(22.0f * scaleY);
 	Widget_CalcPosition(w);
 
@@ -549,7 +590,7 @@ static void HotbarWidget_Reposition(void* widget) {
 
 	Tex_SetRect(w->backTex, w->x,w->y, w->width,w->height);
 	/* Only top half of gui png is used */
-	Tex_SetUV(w->backTex,   0,0, 182/256.0f,22/128.0f);
+	Tex_SetUV(w->backTex,   0,0, texWidth/256.0f,22/128.0f);
 
 	y = w->y + (w->height - (int)(23.0f * scaleY));
 	Tex_SetRect(w->selTex, 0,y, (int)w->selWidth,w->height);
@@ -611,6 +652,50 @@ static void HotbarWidget_InputUp(void* widget, int key, struct InputDevice* devi
 	if (Window_Main.Focused) Inventory_SwitchHotbar();
 }
 
+#ifdef CC_BUILD_WATCHOS
+static int HotbarWidget_PointerDown(void* widget, int id, int x, int y) {
+	struct HotbarWidget* w = (struct HotbarWidget*)widget;
+	/* Fingers are imprecise, so everything around and underneath also counts */
+	if (y < w->y - w->height / 4) return false;
+
+	w->dragId    = id;
+	w->dragX     = x;
+	w->dragIndex = Inventory.SelectedIndex;
+	w->dragged   = false;
+	return TOUCH_TYPE_GUI;
+}
+
+static int HotbarWidget_PointerMove(void* widget, int id, int x, int y) {
+	struct HotbarWidget* w = (struct HotbarWidget*)widget;
+	int slots;
+	if (w->dragId != id) return false;
+
+	slots = Math_Floor((w->dragX - x) / w->slotWidth + 0.5f);
+	if (slots) w->dragged = true;
+	slots = HotbarWidget_WrapIndex(w->dragIndex + slots);
+
+	if (w->dragged && slots != Inventory.SelectedIndex) Inventory_SetSelectedIndex(slots);
+	return true;
+}
+
+static void HotbarWidget_PointerUp(void* widget, int id, int x, int y) {
+	struct HotbarWidget* w = (struct HotbarWidget*)widget;
+	int slot;
+	if (w->dragId != id) return;
+
+	w->dragId = -1;
+	if (w->dragged) return;
+
+	slot = Math_Floor((w->dragX - w->x) / w->slotWidth);
+	Math_Clamp(slot, 0, HOTBAR_VISIBLE_SLOTS - 1);
+
+	if (slot != HOTBAR_MIDDLE_SLOT) {
+		Inventory_SetSelectedIndex(HotbarWidget_WrapIndex(w->dragIndex + slot - HOTBAR_MIDDLE_SLOT));
+	} else if (!Gui.InputGrab) {
+		InventoryScreen_Show();
+	}
+}
+#else
 static int HotbarWidget_PointerDown(void* widget, int id, int x, int y) {
 	struct HotbarWidget* w = (struct HotbarWidget*)widget;
 	int width, height;
@@ -670,6 +755,7 @@ static int HotbarWidget_PointerMove(void* widget, int id, int x, int y) {
 #endif
 	return false;
 }
+#endif
 
 static int HotbarWidget_MouseScroll(void* widget, float delta) {
 	struct HotbarWidget* w = (struct HotbarWidget*)widget;
@@ -707,6 +793,15 @@ void HotbarWidget_Create(struct HotbarWidget* w) {
 	w->verAnchor = ANCHOR_MAX;
 	w->scale     = 1;
 	w->verticesCount = 0;
+
+#ifdef CC_BUILD_WATCHOS
+	/* Avoid rounded corners at the bottom of the screen */
+	w->yOffset = DisplayInfo.ContentOffsetY;
+#endif
+
+#ifdef CC_BUILD_WATCHOS
+	w->dragId = -1;
+#endif
 
 #ifdef CC_BUILD_TOUCH
 	{

@@ -1,3 +1,5 @@
+> **Apple Watch version:** this fork adds an experimental singleplayer port for Apple Watch. See [misc/watchos](misc/watchos/readme.md) for how to build and play it.
+
 ClassiCube is a custom Minecraft Classic compatible client written in C from scratch.<br>
 
 You can **download ClassiCube** [here](https://www.classicube.net/download/) and the very latest builds [here](https://www.classicube.net/nightlies/).

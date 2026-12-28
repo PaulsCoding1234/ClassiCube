@@ -1,0 +1,6 @@
+// To run the app on a real watch, create a file called Signing.local.xcconfig next to this one, containing:
+//   DEVELOPMENT_TEAM = <your team ID>
+//   PRODUCT_BUNDLE_IDENTIFIER = <any unique identifier>
+// That file is ignored by git, so your personal details don't accidentally get shared
+PRODUCT_BUNDLE_IDENTIFIER = com.classicube.client.watchos
+#include? "Signing.local.xcconfig"

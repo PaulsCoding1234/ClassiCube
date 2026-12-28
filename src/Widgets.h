@@ -75,6 +75,11 @@ struct HotbarWidget {
 	struct Texture ellipsisTex;
 	int state[HOTBAR_CORE_VERTICES / 4];
 	int verticesCount;
+#ifdef CC_BUILD_WATCHOS
+	/* Finger dragging the hotbar. (dragId is -1 if there is none) */
+	int dragId, dragX, dragIndex;
+	cc_bool dragged;
+#endif
 	int touchId[HOTBAR_MAX_INDEX];
 	float touchTime[HOTBAR_MAX_INDEX];
 };

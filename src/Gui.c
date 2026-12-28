@@ -101,7 +101,8 @@ void Gui_ShowDefault(void) {
 	HUDScreen_Show();
 	ChatScreen_Show();
 	SpecialTextScreen_Show();
-#ifdef CC_BUILD_TOUCH
+#if defined CC_BUILD_TOUCH && !defined CC_BUILD_WATCHOS
+	/* watchOS draws its own native touch controls */
 	TouchScreen_Show();
 #endif
 }

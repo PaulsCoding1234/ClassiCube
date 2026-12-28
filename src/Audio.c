@@ -444,6 +444,12 @@ static void Music_RunLoop(void) {
 	if (res) music_stopping = true;
 
 	while (!music_stopping && files.count) {
+#ifdef CC_BUILD_WATCHOS
+		/* More music may have finished downloading in the background */
+		StringsBuffer_Clear(&files);
+		Directory_Enum(&audio_dir, &files, Music_AddFile);
+		if (!files.count) break;
+#endif
 		idx  = Random_Next(&rnd, files.count);
 		path = StringsBuffer_UNSAFE_Get(&files, idx);
 		Platform_Log1("playing music file: %s", &path);

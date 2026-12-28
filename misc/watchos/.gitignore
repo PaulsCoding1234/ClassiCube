@@ -1,0 +1,6 @@
+# The main .gitignore excludes these, as most platforms generate them
+!ClassiCubeWatch.xcodeproj/
+!App/ClassiCubeApp.swift
+xcuserdata/
+project.xcworkspace/
+Signing.local.xcconfig
